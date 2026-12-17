@@ -1,0 +1,10 @@
+{
+  "name": "gtav-model-hashes",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  },
+  "routes": [
+    { "pattern": "gtav-model-hashes.airupt.dev", "custom_domain": true }
+  ]
+}

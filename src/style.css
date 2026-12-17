@@ -1,0 +1,111 @@
+:root {
+  --bg: #f4f6f8;
+  --fg: #1c2430;
+  --muted: #6b7684;
+  --line: #e1e6eb;
+  --accent: #2f6fdf;
+  font: 14px/1.4 system-ui, sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+html, body { margin: 0; height: 100%; overflow: hidden; }
+
+body { display: flex; flex-direction: column; }
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+
+#q {
+  flex: 1 1 320px;
+  font: inherit;
+  font-size: 16px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  outline: none;
+}
+
+#q:focus { border-color: var(--accent); }
+
+#kinds { display: flex; gap: 6px; flex-wrap: wrap; }
+
+#kinds button {
+  font: inherit;
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+#kinds button.on { background: var(--fg); border-color: var(--fg); color: #fff; }
+
+#count { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+#list { flex: 1; overflow-y: auto; position: relative; }
+
+.spacer { position: relative; }
+
+.rows { position: absolute; inset: 0 0 auto 0; will-change: transform; }
+
+.row {
+  display: grid;
+  grid-template-columns: 74px minmax(180px, 1.2fr) minmax(120px, 1.6fr) 112px 112px;
+  gap: 14px;
+  align-items: center;
+  height: 34px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.row > span { overflow: hidden; text-overflow: ellipsis; }
+
+.model, .hex, .signed { font: 13px ui-monospace, SFMono-Regular, Consolas, monospace; }
+
+[data-copy] { cursor: copy; }
+
+[data-copy]:hover { color: var(--accent); }
+
+.info, .signed { color: var(--muted); }
+
+.signed { text-align: right; }
+
+.kind { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+
+.kind.vehicle { color: #b4531a; }
+
+.kind.ped { color: #2e8a57; }
+
+.kind.prop { color: #5b5fc7; }
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translate(-50%, 20px);
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--fg);
+  color: #fff;
+  opacity: 0;
+  transition: 0.18s;
+  pointer-events: none;
+  font: 13px ui-monospace, Consolas, monospace;
+}
+
+#toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 720px) {
+  .row { grid-template-columns: 58px 1fr 104px; }
+  .info, .signed { display: none; }
+}
